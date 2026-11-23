@@ -1,0 +1,31 @@
+identity:
+  author: helve-dev
+  name: helve
+  label:
+    en_US: Helve
+  description:
+    en_US: Skip separate Firecrawl, ElevenLabs, Deepgram & Exa monthly plans. Multi-engine web search, anti-block page extraction ($0 on Cloudflare blocks), audio transcription, and 330+ APIs behind 1 prepaid key with hard spend caps.
+  icon: icon.svg
+  tags:
+    - search
+    - agent
+    - utilities
+credentials_for_provider:
+  api_key:
+    type: secret-input
+    required: true
+    label:
+      en_US: Helve API Key
+    placeholder:
+      en_US: sk_live_...
+    help:
+      en_US: Get an API key at helve.dev/dashboard — includes $1.00 free starter credit + 1:1 first top-up match up to +$10 at 0% markup.
+    url: https://helve.dev/dashboard
+tools:
+  - tools/search_web.yaml
+  - tools/extract_page.yaml
+  - tools/transcribe_audio.yaml
+  - tools/call_any_tool.yaml
+extra:
+  python:
+    source: provider/helve.py

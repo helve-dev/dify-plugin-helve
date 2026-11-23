@@ -1,0 +1,110 @@
+identity:
+  name: search_web
+  author: helve-dev
+  label:
+    en_US: Web Search (Multi-Engine & Fusion)
+description:
+  human:
+    en_US: Search the web across Exa, Brave, Tavily, Serper, Perplexity, Firecrawl, Parallel, and more — or use fusion mode to merge consensus results from multiple engines. Billed at 0% markup with optional hard spend_limit_usd cap.
+  llm: Search the live web across multiple search engines (Exa, Brave, Tavily, Serper, Perplexity, Firecrawl, Parallel) or run consensus fusion across several engines at once. Returns ranked titles, URLs, snippets, and USD cost.
+parameters:
+  - name: query
+    type: string
+    required: true
+    label:
+      en_US: Query
+    human_description:
+      en_US: Natural-language or keyword web search query.
+    llm_description: The web search query to execute.
+    form: llm
+  - name: provider
+    type: select
+    required: false
+    default: auto
+    label:
+      en_US: Search Engine
+    human_description:
+      en_US: Choose a specific engine, auto (Helve default), or fusion (multi-engine consensus).
+    options:
+      - value: auto
+        label:
+          en_US: Auto (Default)
+      - value: fusion
+        label:
+          en_US: Fusion (Multi-Engine Consensus)
+      - value: exa
+        label:
+          en_US: Exa
+      - value: tavily
+        label:
+          en_US: Tavily
+      - value: brave
+        label:
+          en_US: Brave Search
+      - value: serper
+        label:
+          en_US: Serper (Google)
+      - value: perplexity
+        label:
+          en_US: Perplexity
+      - value: firecrawl
+        label:
+          en_US: Firecrawl
+      - value: parallel
+        label:
+          en_US: Parallel
+      - value: linkup
+        label:
+          en_US: Linkup
+      - value: valyu
+        label:
+          en_US: Valyu
+      - value: jina
+        label:
+          en_US: Jina
+    form: form
+  - name: max_results
+    type: number
+    required: false
+    default: 10
+    min: 1
+    max: 100
+    label:
+      en_US: Max Results
+    human_description:
+      en_US: Number of search results to return (1-100).
+    llm_description: Maximum number of search results to return (1-100, default 10).
+    form: llm
+  - name: mode
+    type: select
+    required: false
+    default: balanced
+    label:
+      en_US: Speed / Quality Mode
+    human_description:
+      en_US: Speed vs. depth trade-off (instant, fast, balanced, deep).
+    options:
+      - value: instant
+        label:
+          en_US: Instant
+      - value: fast
+        label:
+          en_US: Fast
+      - value: balanced
+        label:
+          en_US: Balanced
+      - value: deep
+        label:
+          en_US: Deep
+    form: form
+  - name: spend_limit_usd
+    type: number
+    required: false
+    label:
+      en_US: Spend Limit (USD)
+    human_description:
+      en_US: Optional hard per-call USD cap (e.g. 0.05). Helve rejects the call with 402 if it would exceed this cap.
+    form: form
+extra:
+  python:
+    source: tools/search_web.py

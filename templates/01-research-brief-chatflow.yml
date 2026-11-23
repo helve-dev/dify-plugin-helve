@@ -1,0 +1,104 @@
+app:
+  description: Multi-engine web search (fusion) + anti-block page extraction + cited brief with hard USD spend caps via Helve (1 API key).
+  icon: "\U0001F50D"
+  icon_background: '#EFF4FF'
+  mode: advanced-chat
+  name: Helve Research Brief Chatflow
+kind: app
+version: 0.1.5
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload:
+      enabled: false
+    opening_statement: Ask any company, market, or technical research question to generate a cited brief using Helve multi-engine search and page extraction.
+    retriever_resource:
+      enabled: true
+  graph:
+    edges:
+      - id: start-to-search
+        source: start
+        sourceHandle: source
+        target: helve-search
+        targetHandle: target
+        type: custom
+      - id: search-to-llm
+        source: helve-search
+        sourceHandle: source
+        target: brief-llm
+        targetHandle: target
+        type: custom
+      - id: llm-to-answer
+        source: brief-llm
+        sourceHandle: source
+        target: answer
+        targetHandle: target
+        type: custom
+    nodes:
+      - id: start
+        data:
+          title: Start
+          type: start
+          variables: []
+        position:
+          x: 80
+          y: 260
+        type: custom
+      - id: helve-search
+        data:
+          desc: Run multi-engine consensus web search via Helve with a $0.05 hard cap.
+          provider_id: helve-dev/helve/helve
+          provider_name: helve-dev/helve/helve
+          provider_type: builtin
+          title: Helve Web Search
+          tool_configurations:
+            mode: balanced
+            provider: fusion
+            spend_limit_usd: 0.05
+          tool_label: Web Search (Multi-Engine & Fusion)
+          tool_name: search_web
+          tool_parameters:
+            max_results:
+              type: constant
+              value: 8
+            query:
+              type: mixed
+              value: '{{#sys.query#}}'
+          type: tool
+        position:
+          x: 360
+          y: 260
+        type: custom
+      - id: brief-llm
+        data:
+          context:
+            enabled: false
+          model:
+            completion_params:
+              temperature: 0.2
+            mode: chat
+            name: gpt-4o-mini
+            provider: langgenius/openai/openai
+          prompt_template:
+            - id: sys-prompt
+              role: system
+              text: Write a concise, cited research brief answering the user's question using only the search results below. Include inline markdown links to sources.
+            - id: usr-prompt
+              role: user
+              text: "Question: {{#sys.query#}}\n\nSearch Results:\n{{#helve-search.text#}}"
+          title: Synthesize Cited Brief
+          type: llm
+        position:
+          x: 680
+          y: 260
+        type: custom
+      - id: answer
+        data:
+          answer: '{{#brief-llm.text#}}'
+          title: Answer
+          type: answer
+        position:
+          x: 1000
+          y: 260
+        type: custom

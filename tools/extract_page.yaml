@@ -1,0 +1,102 @@
+identity:
+  name: extract_page
+  author: helve-dev
+  label:
+    en_US: Extract Web Page (Anti-Block Markdown)
+description:
+  human:
+    en_US: Extract clean Markdown or text from 1-20 URLs via Firecrawl, Exa, Tavily, Parallel, or Jina. $0.00 cost on failed calls or Cloudflare challenge pages (zero-cost failed calls).
+  llm: Extract clean Markdown or text content from one or more webpage URLs (up to 20 URLs separated by commas or newlines). Optionally focus extraction on a specific query. Failed or blocked pages cost $0.
+parameters:
+  - name: urls
+    type: string
+    required: true
+    label:
+      en_US: URLs
+    human_description:
+      en_US: One or more absolute HTTP/HTTPS URLs (up to 20), separated by commas or newlines.
+    llm_description: One or more absolute URLs to extract (comma- or newline-separated, max 20).
+    form: llm
+  - name: provider
+    type: select
+    required: false
+    default: auto
+    label:
+      en_US: Extraction Provider
+    human_description:
+      en_US: Extraction engine to use (auto picks the best available provider).
+    options:
+      - value: auto
+        label:
+          en_US: Auto (Default)
+      - value: firecrawl
+        label:
+          en_US: Firecrawl
+      - value: exa
+        label:
+          en_US: Exa
+      - value: tavily
+        label:
+          en_US: Tavily
+      - value: parallel
+        label:
+          en_US: Parallel
+      - value: jina
+        label:
+          en_US: Jina
+      - value: serper
+        label:
+          en_US: Serper
+      - value: linkup
+        label:
+          en_US: Linkup
+      - value: valyu
+        label:
+          en_US: Valyu
+    form: form
+  - name: query
+    type: string
+    required: false
+    label:
+      en_US: Focus Query
+    human_description:
+      en_US: Optional question or topic to guide focused excerpts and summaries.
+    llm_description: Optional focus prompt for extracting the most relevant sections.
+    form: llm
+  - name: format
+    type: select
+    required: false
+    default: markdown
+    label:
+      en_US: Output Format
+    human_description:
+      en_US: Return extracted page content as Markdown or plain text.
+    options:
+      - value: markdown
+        label:
+          en_US: Markdown
+      - value: text
+        label:
+          en_US: Plain Text
+    form: form
+  - name: max_chars
+    type: number
+    required: false
+    min: 100
+    max: 100000
+    label:
+      en_US: Max Characters per URL
+    human_description:
+      en_US: Optional character limit per extracted URL (100-100000).
+    form: form
+  - name: spend_limit_usd
+    type: number
+    required: false
+    label:
+      en_US: Spend Limit (USD)
+    human_description:
+      en_US: Optional hard per-call USD cap (e.g. 0.05).
+    form: form
+extra:
+  python:
+    source: tools/extract_page.py

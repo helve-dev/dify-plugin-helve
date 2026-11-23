@@ -1,0 +1,111 @@
+app:
+  description: Transcribe any HTTPS audio or video URL (ElevenLabs / Deepgram / AssemblyAI) with speaker diarization and generate structured action items via 1 Helve API key.
+  icon: "\U0001F399\uFE0F"
+  icon_background: '#F4F3FF'
+  mode: workflow
+  name: Helve Audio to Action Items
+kind: app
+version: 0.1.5
+workflow:
+  environment_variables: []
+  features: {}
+  graph:
+    edges:
+      - id: start-to-transcribe
+        source: start
+        sourceHandle: source
+        target: helve-transcribe
+        targetHandle: target
+        type: custom
+      - id: transcribe-to-llm
+        source: helve-transcribe
+        sourceHandle: source
+        target: action-llm
+        targetHandle: target
+        type: custom
+      - id: llm-to-end
+        source: action-llm
+        sourceHandle: source
+        target: end
+        targetHandle: target
+        type: custom
+    nodes:
+      - id: start
+        data:
+          title: Start
+          type: start
+          variables:
+            - label: Audio URL
+              max_length: 2048
+              options: []
+              required: true
+              type: text-input
+              variable: audio_url
+        position:
+          x: 80
+          y: 260
+        type: custom
+      - id: helve-transcribe
+        data:
+          desc: Transcribe audio/video with speaker diarization and a $0.25 hard spend cap.
+          provider_id: helve-dev/helve/helve
+          provider_name: helve-dev/helve/helve
+          provider_type: builtin
+          title: Helve Transcribe Audio
+          tool_configurations:
+            diarize: true
+            max_wait_seconds: 180
+            provider: auto
+            spend_limit_usd: 0.25
+            wait_for_completion: true
+          tool_label: Transcribe Audio / Video
+          tool_name: transcribe_audio
+          tool_parameters:
+            audio_url:
+              type: mixed
+              value: '{{#start.audio_url#}}'
+          type: tool
+        position:
+          x: 360
+          y: 260
+        type: custom
+      - id: action-llm
+        data:
+          context:
+            enabled: false
+          model:
+            completion_params:
+              temperature: 0.2
+            mode: chat
+            name: gpt-4o-mini
+            provider: langgenius/openai/openai
+          prompt_template:
+            - id: sys-prompt
+              role: system
+              text: Summarize the transcript into (1) Key Decisions, (2) Action Items with owners, and (3) Open Questions.
+            - id: usr-prompt
+              role: user
+              text: '{{#helve-transcribe.text#}}'
+          title: Extract Action Items
+          type: llm
+        position:
+          x: 680
+          y: 260
+        type: custom
+      - id: end
+        data:
+          outputs:
+            - value_selector:
+                - action-llm
+                - text
+              variable: summary
+            - value_selector:
+                - helve-transcribe
+                - text
+              variable: transcript
+          title: End
+          type: end
+        position:
+          x: 1000
+          y: 260
+        type: custom

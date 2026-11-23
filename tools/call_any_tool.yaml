@@ -1,0 +1,40 @@
+identity:
+  name: call_any_tool
+  author: helve-dev
+  label:
+    en_US: Call Any Helve Tool (330+ APIs)
+description:
+  human:
+    en_US: Invoke any of Helve's 330+ live API tools across 260+ providers (SEC EDGAR, Exa, OpenRouter, GitHub, Brave, Hacker News, Patents, and more) with 1 prepaid key and a hard spend_limit_usd cap.
+  llm: Call any tool in the Helve catalog (330+ APIs across 260+ providers) by specifying its tool_id (for example sec_edgar.search_filings, exa.find_similar, brave.news_search, openrouter.chat, github.search_repositories) and a JSON object of input parameters.
+parameters:
+  - name: tool_id
+    type: string
+    required: true
+    label:
+      en_US: Tool ID
+    human_description:
+      en_US: Helve catalog tool ID, e.g. sec_edgar.search_filings, exa.find_similar, brave.news_search, or openrouter.chat. Browse all tools at https://helve.dev/tools.
+    llm_description: The exact Helve tool_id to call (e.g. sec_edgar.search_filings, exa.find_similar, brave.news_search).
+    form: llm
+  - name: input_json
+    type: string
+    required: false
+    default: "{}"
+    label:
+      en_US: Tool Input (JSON)
+    human_description:
+      en_US: JSON object of parameters to pass to the selected Helve tool.
+    llm_description: A valid JSON object string containing the tool's input parameters.
+    form: llm
+  - name: spend_limit_usd
+    type: number
+    required: false
+    label:
+      en_US: Spend Limit (USD)
+    human_description:
+      en_US: Optional hard per-call USD cap (e.g. 0.05). Helve rejects the call with 402 if it would exceed this cap.
+    form: form
+extra:
+  python:
+    source: tools/call_any_tool.py

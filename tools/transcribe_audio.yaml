@@ -1,0 +1,90 @@
+identity:
+  name: transcribe_audio
+  author: helve-dev
+  label:
+    en_US: Transcribe Audio / Video
+description:
+  human:
+    en_US: Durable batch audio/video transcription via ElevenLabs Scribe, Deepgram Nova-3, or AssemblyAI with optional speaker diarization and automatic job polling — no separate monthly plans.
+  llm: Transcribe an HTTPS audio or video URL using ElevenLabs, Deepgram, or AssemblyAI through Helve. Optionally enable speaker diarization and wait for completion to return the full transcript.
+parameters:
+  - name: audio_url
+    type: string
+    required: true
+    label:
+      en_US: Audio / Video URL
+    human_description:
+      en_US: Public or signed HTTPS URL of the audio or video recording to transcribe.
+    llm_description: HTTPS URL of the audio or video file to transcribe.
+    form: llm
+  - name: provider
+    type: select
+    required: false
+    default: auto
+    label:
+      en_US: Transcription Provider
+    human_description:
+      en_US: Speech-to-text engine (auto, elevenlabs, deepgram, or assemblyai).
+    options:
+      - value: auto
+        label:
+          en_US: Auto (Default)
+      - value: elevenlabs
+        label:
+          en_US: ElevenLabs Scribe
+      - value: deepgram
+        label:
+          en_US: Deepgram Nova-3
+      - value: assemblyai
+        label:
+          en_US: AssemblyAI
+    form: form
+  - name: language
+    type: string
+    required: false
+    label:
+      en_US: Language Code
+    human_description:
+      en_US: Optional BCP-47 language tag (e.g. en, en-US, es). Omit for auto-detection.
+    llm_description: Optional BCP-47 language tag such as en or en-US.
+    form: llm
+  - name: diarize
+    type: boolean
+    required: false
+    default: false
+    label:
+      en_US: Speaker Diarization
+    human_description:
+      en_US: Label distinct speakers (speaker_0, speaker_1, ...) in the transcript output.
+    form: form
+  - name: wait_for_completion
+    type: boolean
+    required: false
+    default: true
+    label:
+      en_US: Wait for Completion
+    human_description:
+      en_US: Poll the durable Helve transcription job until it finishes (up to Max Wait Seconds).
+    form: form
+  - name: max_wait_seconds
+    type: number
+    required: false
+    default: 120
+    min: 5
+    max: 270
+    label:
+      en_US: Max Wait Seconds
+    human_description:
+      en_US: Maximum seconds to wait when Wait for Completion is enabled (5-270).
+    form: form
+  - name: spend_limit_usd
+    type: number
+    required: false
+    label:
+      en_US: Spend Limit (USD)
+    human_description:
+      en_US: Optional hard per-call USD cap (e.g. 0.25).
+    form: form
+extra:
+  python:
+    source: tools/transcribe_audio.py

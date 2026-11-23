@@ -1,0 +1,36 @@
+version: 0.1.0
+type: plugin
+author: helve-dev
+name: helve
+label:
+  en_US: Helve
+description:
+  en_US: Skip separate Firecrawl, ElevenLabs, Deepgram & Exa monthly plans. Multi-engine web search, anti-block page extraction ($0 on failed/Cloudflare blocks), audio transcription, and 330+ APIs behind 1 prepaid key with hard spend caps.
+icon: icon.svg
+created_at: "2026-11-23T00:00:00Z"
+privacy: PRIVACY.md
+repo: https://github.com/helve-dev/dify-plugin-helve
+contact: daniel.foster@helve.dev
+resource:
+  memory: 268435456
+  permission: {}
+plugins:
+  tools:
+    - provider/helve.yaml
+meta:
+  version: 0.0.1
+  minimum_dify_version: 1.0.0
+  arch:
+    - amd64
+    - arm64
+  runner:
+    language: python
+    version: "3.12"
+    entrypoint: main
+tags:
+  - search
+  - agent
+  - utilities
+network:
+  domains:
+    - helve.dev

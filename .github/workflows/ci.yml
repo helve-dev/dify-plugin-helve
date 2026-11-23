@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests pyyaml
+      - name: Compile Python files
+        run: python3 -m compileall -q main.py helve_api.py provider tools tests
+      - name: Validate YAML files
+        run: |
+          python3 -c '
+          import glob, yaml
+          for f in ["manifest.yaml", "provider/helve.yaml", *glob.glob("tools/*.yaml"), *glob.glob("templates/*.yml")]:
+              yaml.safe_load(open(f, encoding="utf-8"))
+              print("OK:", f)
+          '
+      - name: Run unit tests
+        run: python3 -m unittest discover -s tests -v
