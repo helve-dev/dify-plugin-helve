@@ -29,7 +29,7 @@ meta:
     entrypoint: main
 tags:
   - search
-  - agent
+  - productivity
   - utilities
 network:
   domains:
